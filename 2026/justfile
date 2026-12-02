@@ -1,2 +1,2 @@
 jq day:
-    cat in/{{day}}.txt | jq --from-file {{day}}.jq --slurp --tab
+	cat in/{{day}}.txt | jq --from-file {{day}}.jq --slurp --tab
