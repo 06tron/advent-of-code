@@ -1,23 +1,22 @@
-async function reduceInput(callbackFn, initialValue) {
-	let value = initialValue;
-	for await (const buffer of process.stdin) {
-		for (const byte of buffer) {
-			value = callbackFn(value, byte);
-		}
-	}
-	return value;
-}
+import { stdIn } from './lib/_.js'
 
-const vertices = (await reduceInput((acc, byte) => ({
-	out: acc.out,
-	col: byte == 0x0A
-		? (acc.out.push([]), 0)
-		: (byte == 0x23 && acc.out.at(-1).push(acc.col), acc.col + 1)
-}), { out: [[]], col: 0 })).out;
+const vertices = [[]];
+let col = 0;
+for await (const byte of stdIn()) {
+	if (byte == 0x0A) {
+		vertices.push([]);
+		col = 0;
+		continue;
+	}
+	if (byte == 0x23) {
+		vertices.at(-1).push(col);
+	}
+	++col;
+}
 let squares = 0;
-for (let r = 0; r < vertices.length; ++r) {
+for (let r = 0; r < vertices.length - 1; ++r) {
 	for (const c of vertices[r]) {
-		for (let y = r; y < vertices.length; ++y) {
+		for (let y = r; y < vertices.length - 1; ++y) {
 			for (let i = 0; i < vertices[y].length; ++i) {
 				const x = vertices[y][i];
 				if (x <= c) {
