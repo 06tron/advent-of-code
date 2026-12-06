@@ -1,5 +1,6 @@
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
+import scala.io.Source
 
 object Day10 {
 
@@ -9,12 +10,13 @@ object Day10 {
 		}
 	}
 
-	private val input: Array[String] = "".split("\\n")
+	private val input: Array[String] = Source.stdin.mkString.trim.split("\\n")
 
 
 	def main(args: Array[String]) {
 		// 13, 11
 
+		// Note: station coordinates (13, 11) from Part 1 are hardcoded rather than found from input.
 		val i: Int = 13
 		val j: Int = 11
 

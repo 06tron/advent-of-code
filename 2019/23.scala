@@ -1,8 +1,9 @@
 import scala.collection.mutable.ArrayBuffer
+import scala.io.Source
 
 object Day23 {
 
-	private val input: Array[Long] = "".split(",").map(_.toLong)
+	private val input: Array[Long] = Source.stdin.mkString.trim.split(",").map(_.toLong)
 
 	private val network: Array[Computer] = new Array[Computer](50)
 
@@ -36,6 +37,7 @@ object Day23 {
 		}
 		// println(network.mkString("\n"))
 		var nonIdle: Boolean = true
+		// Bug: empty queues are not polled with -1 during the loop, and it prints all NAT packets over 101 rounds instead of stopping on the first repeated Y.
 		val limit = 0 to 100
 		for (_ <- limit) {
 			if (!nonIdle) {

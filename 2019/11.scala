@@ -1,9 +1,10 @@
 import scala.collection.immutable.HashSet
 import scala.collection.mutable.ArrayBuffer
+import scala.io.Source
 
 object Day11 {
 
-	private val input: Array[Long] = "".split(",").map(_.toLong)
+	private val input: Array[Long] = Source.stdin.mkString.trim.split(",").map(_.toLong)
 
 	case class Panel(row: Int, col: Int)
 
@@ -20,6 +21,7 @@ object Day11 {
 		var row: Int = 0
 		var col: Int = 0
 		var direction: Int = 0 // 0 is north, 1 is east, 2 is south, 3 is west
+		// Note: start = true runs Part 2 only; Part 1 (start = false, total painted panels) is not printed.
 		var start: Boolean = true
 		while (!robot.isFinished) {
 			var input: Int = 0
@@ -50,6 +52,7 @@ object Day11 {
 			}
 			start = false
 		}
+		// Improvement: 0..5 and 0..40 bounds are hardcoded; computing min/max from paintedWhite would work for any input.
 		for (r <- 0 to 5) {
 			for (c <- 0 to 40) {
 				if (paintedWhite.contains(Panel(r, c))) {

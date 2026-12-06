@@ -4,7 +4,7 @@ import scala.io.Source
 object Day15 {
 
 	private val readInput: Array[Long] = {
-		Source.fromFile("input15.txt").mkString.trim.split(",").map(_.toLong)
+		Source.stdin.mkString.trim.split(",").map(_.toLong)
 	}
 
 	case class Location(row: Int, col: Int)
@@ -51,6 +51,7 @@ object Day15 {
 
 	private def search(into: Location, command: Long, pastLocs: mutable.HashMap[Location, String], depth: Int): Unit = {
 		droid.exe(Array(command))(0) match {
+			// Bug: resetting pastLocations and returning skips backtracking the droid (opposite(command)), leaving its position out of sync with the outer search.
 			case 2 => pastLocs += (into -> "G ")
 				pastLocations = new mutable.HashMap[Location, String]
 				maxDepth = 0

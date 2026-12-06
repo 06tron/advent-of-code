@@ -3,7 +3,7 @@ import scala.io.Source
 object Day5 {
 
 	private val readInput: Array[Long] = {
-		Source.fromFile("input5.txt").mkString.trim.split(",").map(_.toLong)
+		Source.stdin.mkString.trim.split(",").map(_.toLong)
 	}
 
 	def main(args: Array[String]) {

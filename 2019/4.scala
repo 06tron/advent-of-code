@@ -1,8 +1,10 @@
 import scala.collection.mutable
+import scala.io.Source
 
 object Day4 {
 
-	private val input: Array[Int] = "".split("-").map(_.toInt)
+	// Replaced hardcoded empty input string with reading from standard input.
+	private val input: Array[Int] = Source.stdin.mkString.trim.split("-").map(_.toInt)
 
 	def buildDigits(num: Int, numList: mutable.ListBuffer[Int]) {
 		if (num >= 100000) {

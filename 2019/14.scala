@@ -1,14 +1,13 @@
 import scala.collection.immutable.HashMap
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
-import scala.io.{BufferedSource, Source}
+import scala.io.Source
 
 object Day14 {
 
 	private val equations: HashMap[String, Equation] = {
-		val bS: BufferedSource = Source.fromFile("input14.txt")
 		var equats = new HashMap[String, Equation]
-		for (equatStr <- bS.getLines()) {
+		for (equatStr <- Source.stdin.getLines()) {
 			val mats = new ArrayBuffer[Material]
 			for (matStr <- equatStr.substring(0, equatStr.indexOf('=')).split(",").map(_.trim)) {
 				val space: Int = matStr.indexOf(' ')
@@ -20,13 +19,13 @@ object Day14 {
 			val product: Material = Material(productName, productStr.substring(0, space).toInt)
 			equats += (productName -> Equation(mats, product))
 		}
-		bS.close()
 		equats
 	}
 
 	private var extraMaterial = new mutable.HashMap[String, Long]
 
 	def main(args: Array[String]): Unit = {
+		// Note: Part 2 target quantity (4200533L) is hardcoded rather than searched (e.g. binary search for 1T ORE), and Part 1 (1L FUEL) is not printed.
 		println(oreRequired(Material("FUEL", 4200533L)))
 	}
 

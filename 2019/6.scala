@@ -1,14 +1,12 @@
 import scala.collection.mutable.ListBuffer
-import scala.io.{BufferedSource, Source}
+import scala.io.Source
 
 object Day6 {
 
 	def readInput() {
-		val bS: BufferedSource = Source.fromFile("input6.txt")
-		for (orbit <- bS.getLines()) {
+		for (orbit <- Source.stdin.getLines()) {
 			Node.addNodes(orbit)
 		}
-		bS.close()
 	}
 
 	class Node(val name: String, var parent: Node, val moons: java.util.HashSet[Node]) {

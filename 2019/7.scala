@@ -4,7 +4,7 @@ import scala.io.Source
 object Day7 {
 
 	private val readInput: Array[Long] = {
-		Source.fromFile("input7.txt").mkString.trim.split(",").map(_.toLong)
+		Source.stdin.mkString.trim.split(",").map(_.toLong)
 	}
 
 	def buildSettings(combination: String, intList: ArrayBuffer[Array[Int]]) {

@@ -3,7 +3,7 @@ import scala.io.Source
 object Day13 {
 
 	private val readInput: Array[Long] = {
-		Source.fromFile("input13.txt").mkString.trim.split(",").map(_.toLong)
+		Source.stdin.mkString.trim.split(",").map(_.toLong)
 	}
 
 	private val screen: Array[Array[Int]] = {
@@ -16,6 +16,7 @@ object Day13 {
 
 	def main(args: Array[String]): Unit = {
 		val comp = new ComputeInt(readInput)
+		// Note: setting address 0 to 2 skips Part 1 (counting block tiles) and runs Part 2 directly.
 		comp.set(0, 2)
 		var score: Long = 0
 		var ballX: Int = 0
@@ -28,6 +29,7 @@ object Day13 {
 			} else if (paddleX < ballX) {
 				joyStick = 1
 			}
+			// Bug: ArrayBuffer is not imported (missing scala.collection.mutable.ArrayBuffer), so this fails to compile.
 			val outBuffer: ArrayBuffer[Long] = comp.exe(Array(joyStick))
 			var i: Int = 0
 			while (i < outBuffer.length) {

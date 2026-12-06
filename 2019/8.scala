@@ -1,6 +1,8 @@
+import scala.io.Source
+
 object Day8 {
 
-	val input: String = ""
+	val input: String = Source.stdin.mkString.trim
 
 	def main(args: Array[String]): Unit = {
 
@@ -10,6 +12,7 @@ object Day8 {
 		val numLayers: Int = input.length / layerSize
 		val layers: Array[String] = new Array[String](numLayers)
 		var minZero: Int = layerSize
+		// Note: layers(0) is null before the loop; relies on at least one layer having < layerSize zeros.
 		var checkLayer: String = layers(0)
 		for (i <- layers.indices) {
 			layers(i) = input.substring(layerSize * i, layerSize * (i + 1))
@@ -32,7 +35,7 @@ object Day8 {
 				count2 += 1
 			}
 		}
-		// println(count1 * count2)
+		println("first half: " + (count1 * count2))
 
 		val output: Array[Array[Int]] = new Array[Array[Int]](height)
 		for (i <- output.indices) {

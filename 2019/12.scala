@@ -1,4 +1,4 @@
-import scala.io.{BufferedSource, Source}
+import scala.io.Source
 
 object Day12 {
 
@@ -25,13 +25,12 @@ object Day12 {
 	}
 
 	private val readInput: Array[Moon] = {
-		val bS: BufferedSource = Source.fromFile("input12.txt")
 		val moons = new Array[Moon](4)
 		for (i <- moons.indices) {
 			moons(i) = Moon(0, 0, 0)
 		}
 		var i: Int = 0
-		for (posStr <- bS.getLines()) {
+		for (posStr <- Source.stdin.getLines()) {
 			var editStr: String = posStr.substring(posStr.indexOf('=') + 1)
 			moons(i).px = editStr.substring(0, editStr.indexOf(',')).toInt
 			editStr = editStr.substring(editStr.indexOf('=') + 1)
@@ -40,12 +39,12 @@ object Day12 {
 			moons(i).pz = editStr.substring(0, editStr.indexOf('>')).toInt
 			i += 1
 		}
-		bS.close()
 		moons
 	}
 
 	def main(args: Array[String]): Unit = {
 
+		// Bug: concatenating coordinates without delimiters can collide; brute-forcing 3D state also overflows Int and is too slow for real inputs (needs per-axis period LCM).
 		var firstState = ""
 		for (i <- readInput.indices) {
 			firstState += readInput(i).px
@@ -98,6 +97,7 @@ object Day12 {
 				stateStr += readInput(i).vy
 				stateStr += readInput(i).vz
 			}
+			// Bug: count starts at 0 and increments after the equality check, so the printed step count is off by 1.
 			if (stateStr == firstState) {
 				println(count)
 				return
@@ -106,6 +106,7 @@ object Day12 {
 			}
 		}
 
+		// Bug: this Part 1 energy calculation is unreachable because the while (true) loop above only exits via return.
 		var sumEnergy: Int = 0
 		for (i <- readInput.indices) {
 			val pot: Int = readInput(i).potEnrgy

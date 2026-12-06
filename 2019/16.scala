@@ -29,11 +29,13 @@ object Day16 {
 	}
 
 	private val readInput: Array[Byte] = {
-		Source.fromFile("input16.txt").mkString.trim.split("").map(_.toByte)
+		Source.stdin.mkString.trim.split("").map(_.toByte)
 	}
 
 	def main(args: Array[String]): Unit = {
-		val offset: Int = Source.fromFile("input16.txt").mkString.substring(0, 7).toInt
+		// Changed to derive offset from readInput instead of re-reading the input source, since stdin can only be consumed once.
+		val offset: Int = readInput.take(7).mkString.toInt
+		// Note: offset is unused and the full signal is printed (Part 1 asks for first 8 digits; Part 2 is not implemented).
 		println(multiphase(readInput, 100).mkString(","))
 	}
 

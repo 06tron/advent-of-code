@@ -1,6 +1,8 @@
+import scala.io.Source
+
 object Day22 {
 
-	private val input: Array[String] = "".split("\\n")
+	private val input: Array[String] = Source.stdin.mkString.trim.split("\\n")
 
 	def main(args: Array[String]): Unit = {
 		val deck1 = new Deck(119315717514047L)
@@ -49,6 +51,7 @@ object Day22 {
 			}
 		}
 
+		// Improvement: cardAt scans up to size (~10^14) linearly; Part 2 also needs modular inverse/exponentiation (with BigInt to avoid Long overflow in shuffle).
 		def cardAt(index: Long): Long = {
 			var i: Long = start
 			var card: Long = 0L

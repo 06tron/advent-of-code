@@ -3,13 +3,12 @@ import scala.io.Source
 
 object Day3 {
 
-	private val readInput: Array[String] = {
-		Source.fromFile("input3.txt").mkString.split("\\n")
-	}
+	private val readInput: Array[String] =
+		Source.stdin.mkString.trim.split("\\n")
 
 	case class Posit(x: Int, y: Int)
 
-	def getPosits(inst: Array[String]): mutable.HashMap[Posit, Int] = {
+	def getPosits(inst: Array[String]): mutable.HashMap[Posit, Int] =
 		var x, y, steps: Int = 0
 		val posits = new mutable.HashMap[Posit, Int]
 		for (i <- inst.indices) {
@@ -28,13 +27,13 @@ object Day3 {
 					x += incr
 				}
 				steps += 1
+				// Bug: overwriting an existing Posit replaces the first (minimum) step count if a wire crosses itself.
 				posits.put(Posit(x, y), steps)
 			}
 		}
 		posits
-	}
 
-	def main(args: Array[String]) {
+	def main(args: Array[String]): Unit 
 
 		val posits1: mutable.HashMap[Posit, Int] = getPosits(readInput(0).split(","))
 		val posits2: mutable.HashMap[Posit, Int] = getPosits(readInput(1).split(","))
@@ -58,7 +57,5 @@ object Day3 {
 			}
 		}
 		println("second half: " + minSteps)
-
-	}
 
 }
