@@ -1,2 +1,5 @@
 jq day in="in":
-	cat {{in}}/{{day}}.txt | jq --from-file {{day}}.jq --raw-input --null-input --tab
+	jq --from-file {{day}}.jq --raw-input --null-input --tab < {{in}}/{{day}}.txt
+
+js day in="in":
+	node {{day}}.js < {{in}}/{{day}}.txt
