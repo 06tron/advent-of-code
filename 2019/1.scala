@@ -1,31 +1,19 @@
-import scala.io.{BufferedSource, Source}
+import scala.io.Source
 
 object Day1 {
 
-	def readInput(fuel: Int => Int): Int = {
-		val bS: BufferedSource = Source.fromFile("input1.txt")
-		var sum: Int = 0
-		for (massStr <- bS.getLines()) {
-			sum += fuel(massStr.toInt)
-		}
-		bS.close()
-		sum
-	}
+	// stdin: BufferedSource, getLines(): Iterator[String]
+	val input = Source.stdin.getLines().map(_.toInt).toArray
 
-	def fuel1(mass: Int): Int = {
+	def requiredFuel(mass: Int): Int =
 		mass / 3 - 2
-	}
 
-	def fuel2(mass: Int): Int = {
-		val fuel = fuel1(mass)
-		if (fuel > 0) {
-			fuel + fuel2(fuel)
-		} else 0
-	}
+	def adjustedFuel(mass: Int): Int =
+		val extraMass = requiredFuel(mass)
+		if (extraMass > 0) extraMass + adjustedFuel(extraMass) else 0
 
-	def main(args: Array[String]) {
-		println("first half: " + readInput(fuel1))
-		println("second half: " + readInput(fuel2))
-	}
+	def main(args: Array[String]): Unit =
+		println(input.map(requiredFuel).sum)
+		println(input.map(adjustedFuel).sum)
 
 }

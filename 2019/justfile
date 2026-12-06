@@ -1,0 +1,2 @@
+scala day in="in":
+	scala {{day}}.scala < {{in}}/{{day}}.txt
