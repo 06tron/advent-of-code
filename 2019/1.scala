@@ -1,9 +1,8 @@
-import scala.io.Source
-
 object Day1 {
 
 	// stdin: BufferedSource, getLines(): Iterator[String]
-	val input = Source.stdin.getLines().map(_.toInt).toArray
+	val input: Array[Int] =
+		io.Source.stdin.getLines().map(_.toInt).toArray
 
 	def requiredFuel(mass: Int): Int =
 		mass / 3 - 2
