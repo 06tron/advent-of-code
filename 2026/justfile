@@ -1,5 +1,7 @@
-jq day in="in":
-	jq --from-file {{day}}.jq --raw-input --null-input --tab < {{in}}/{{day}}.txt
+run cmd ext day in:
+	{{cmd}} {{day}}.{{ext}} < {{in}}/{{day}}.txt
 
-js day in="in":
-	node {{day}}.js < {{in}}/{{day}}.txt
+# -Rnf is --raw-input --null-input --from-file
+jq day in="in":(run "jq --tab -Rnf" "jq" day in)
+
+js day in="in":(run "node" "js" day in)
